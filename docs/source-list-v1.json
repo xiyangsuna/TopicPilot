@@ -1,0 +1,653 @@
+{
+  "version": "v1",
+  "track": "AI 工具实测 / 效率省钱",
+  "generated_at": "2026-12-25T09:04:12+08:00",
+  "total": 30,
+  "counts_by_category": {
+    "官方一手": 6,
+    "科技媒体": 6,
+    "社区讨论": 6,
+    "中文创作者生态": 6,
+    "对标/GitHub releases": 4,
+    "用户导入": 2
+  },
+  "verification_method": "curl -sS -L --max-time 20, identifiable UA; pass = HTTP 200 + body parses as XML + >=1 item/entry. 403/429/HTML/404 candidates dropped, no anti-crawl bypass, no UA spoofing.",
+  "rate_limit_default": "RSS 1 次/15min/源（默认·待确认，源自 kickoff-pack §2.3）",
+  "notes": [
+    "用户导入 2 个为已验活的示例 feed 占位，sang 可替换为自有导入链接/文件入口，替换后需重新验活。",
+    "Hacker News 两源经 hnrss.org 公开 RSS 服务，非 HN 官方 feed，存在第三方服务依赖。",
+    "本清单只证明验活时点 feed 可达且含条目，不证明源站条款/robots 已审；正式抓取前按 SM-005 补条款复核。"
+  ],
+  "sources": [
+    {
+      "id": "SM-SRC-001",
+      "name": "OpenAI News",
+      "url": "https://openai.com/news/rss.xml",
+      "category": "官方一手",
+      "channel": "L1 RSS",
+      "purpose": "OpenAI 产品/模型发布一手信号",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "text/xml; charset=utf-8",
+        "final_url": "https://openai.com/news/rss.xml",
+        "is_xml": true,
+        "item_count": 1492,
+        "feed_title": "OpenAI News",
+        "latest_item_title": "Animating worlds",
+        "latest_item_date": "Wed, 23 Dec 2026 00:00:00 GMT",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-002",
+      "name": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "category": "官方一手",
+      "channel": "L1 RSS",
+      "purpose": "DeepMind 模型与研究发布",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml",
+        "final_url": "https://deepmind.google/blog/rss.xml",
+        "is_xml": true,
+        "item_count": 100,
+        "feed_title": "Google DeepMind News",
+        "latest_item_title": "Bringing real-time security oversight to AI agents",
+        "latest_item_date": "Tue, 22 Dec 2026 14:02:46 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-003",
+      "name": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/rss/",
+      "category": "官方一手",
+      "channel": "L1 RSS",
+      "purpose": "Google AI 产品更新",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "AI",
+        "latest_item_title": "70 of our most helpful tips and prompts of 2026",
+        "latest_item_date": "Mon, 21 Dec 2026 16:00:00 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-004",
+      "name": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "category": "官方一手",
+      "channel": "L1 RSS",
+      "purpose": "开源模型/工具生态",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=utf-8",
+        "final_url": "https://huggingface.co/blog/feed.xml",
+        "is_xml": true,
+        "item_count": 100,
+        "feed_title": "Hugging Face - Blog",
+        "latest_item_title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+        "latest_item_date": "Mon, 21 Dec 2026 18:12:39 GMT",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-005",
+      "name": "NVIDIA Blog",
+      "url": "https://blogs.nvidia.com/feed/",
+      "category": "官方一手",
+      "channel": "L1 RSS",
+      "purpose": "算力/GPU 与 AI 平台动态",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=UTF-8",
+        "final_url": "https://blogs.nvidia.com/feed/",
+        "is_xml": true,
+        "item_count": 18,
+        "feed_title": "NVIDIA Blog",
+        "latest_item_title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+        "latest_item_date": "Thu, 17 Dec 2026 17:00:35 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-006",
+      "name": "GitHub Blog",
+      "url": "https://github.blog/feed/",
+      "category": "官方一手",
+      "channel": "L1 RSS",
+      "purpose": "开发者工具/Copilot 类更新",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=utf-8",
+        "final_url": "https://blog.github.com/feed/",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "The GitHub Blog",
+        "latest_item_title": "What if your data analytics agent can learn in between requests?",
+        "latest_item_date": "Tue, 22 Dec 2026 16:00:00 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-007",
+      "name": "TechCrunch AI",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "category": "科技媒体",
+      "channel": "L1 RSS",
+      "purpose": "AI 创业与产品热度共现",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=UTF-8",
+        "final_url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "AI News & Artificial Intelligence | TechCrunch",
+        "latest_item_title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+        "latest_item_date": "Thu, 24 Dec 2026 22:32:42 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-008",
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "category": "科技媒体",
+      "channel": "L1 RSS",
+      "purpose": "消费级 AI 产品动态",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=UTF-8",
+        "final_url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "AI | The Verge",
+        "latest_item_title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+        "latest_item_date": "2026-12-24T11:13:17-05:00",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-009",
+      "name": "MIT Technology Review",
+      "url": "https://www.technologyreview.com/feed/",
+      "category": "科技媒体",
+      "channel": "L1 RSS",
+      "purpose": "AI 趋势深度报道",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=UTF-8",
+        "final_url": "https://www.technologyreview.com/feed/",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "MIT Technology Review",
+        "latest_item_title": "AI is giving people an extreme case of future shock",
+        "latest_item_date": "Thu, 24 Dec 2026 10:00:00 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-010",
+      "name": "Ars Technica AI",
+      "url": "https://arstechnica.com/ai/feed/",
+      "category": "科技媒体",
+      "channel": "L1 RSS",
+      "purpose": "技术细节向 AI 报道",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=UTF-8",
+        "final_url": "https://arstechnica.com/ai/feed/",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "AI - Ars Technica",
+        "latest_item_title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+        "latest_item_date": "Wed, 23 Dec 2026 18:30:32 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-011",
+      "name": "WIRED AI",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "category": "科技媒体",
+      "channel": "L1 RSS",
+      "purpose": "AI 文化/产品报道",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml",
+        "final_url": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "Feed: Artificial Intelligence Latest",
+        "latest_item_title": "The Year the Internet Learned to Stop Worrying and Love Fake Content",
+        "latest_item_date": "Thu, 24 Dec 2026 11:00:00 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-012",
+      "name": "ZDNET AI",
+      "url": "https://www.zdnet.com/topic/artificial-intelligence/rss.xml",
+      "category": "科技媒体",
+      "channel": "L1 Atom",
+      "purpose": "企业 AI/效率工具报道",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/atom+xml; charset=UTF-8",
+        "final_url": "https://www.zdnet.com/rss/news/",
+        "is_xml": true,
+        "item_count": 25,
+        "feed_title": "news – ZDNET",
+        "latest_item_title": "Whoop wants its AI agent to talk to your doctor – here’s how",
+        "latest_item_date": "2026-12-23T17:29:40Z",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-013",
+      "name": "Hacker News Front Page (hnrss)",
+      "url": "https://hnrss.org/frontpage",
+      "category": "社区讨论",
+      "channel": "L1 RSS（hnrss 公开服务）",
+      "purpose": "社区热帖发现",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://hnrss.org/frontpage",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "Hacker News: Front Page",
+        "latest_item_title": "Ombrine – a web browser written from scratch in Go",
+        "latest_item_date": "Thu, 24 Dec 2026 22:37:23 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-014",
+      "name": "Hacker News AI Tool (hnrss)",
+      "url": "https://hnrss.org/newest?q=AI+tool",
+      "category": "社区讨论",
+      "channel": "L1 RSS（hnrss 公开服务）",
+      "purpose": "AI tool 关键词新帖发现",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://hnrss.org/newest?q=AI+tool",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "Hacker News - Newest: \"AI tool\"",
+        "latest_item_title": "He Built an AI Tool to Fix Networks. Hackers Turned It into a Weapon",
+        "latest_item_date": "Mon, 21 Dec 2026 02:13:55 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-015",
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com/feed",
+      "category": "社区讨论",
+      "channel": "L1 Atom",
+      "purpose": "新工具发布发现",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/atom+xml; charset=utf-8",
+        "final_url": "https://www.producthunt.com/feed",
+        "is_xml": true,
+        "item_count": 50,
+        "feed_title": "Product Hunt — The best new products, every day",
+        "latest_item_title": "21st",
+        "latest_item_date": "2026-12-23T09:39:21-08:00",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-016",
+      "name": "Lobsters",
+      "url": "https://lobste.rs/rss",
+      "category": "社区讨论",
+      "channel": "L1 RSS",
+      "purpose": "开发者社区讨论",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml",
+        "final_url": "https://lobste.rs/rss",
+        "is_xml": true,
+        "item_count": 25,
+        "feed_title": "Lobsters",
+        "latest_item_title": "Happy Holidays to you and all of your folks",
+        "latest_item_date": "Thu, 24 Dec 2026 09:44:49 -0600",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-017",
+      "name": "DEV Community AI",
+      "url": "https://dev.to/feed/tag/ai",
+      "category": "社区讨论",
+      "channel": "L1 RSS",
+      "purpose": "开发者 AI 实操文章",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://dev.to/feed/tag/ai",
+        "is_xml": true,
+        "item_count": 12,
+        "feed_title": "DEV Community: ai",
+        "latest_item_title": "OpenAI-Compatible API Guide: Change the Base URL, Keep Your Code",
+        "latest_item_date": "Fri, 25 Dec 2026 01:00:03 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-018",
+      "name": "Towards Data Science",
+      "url": "https://towardsdatascience.com/feed",
+      "category": "社区讨论",
+      "channel": "L1 RSS",
+      "purpose": "数据/AI 实操文章",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=UTF-8",
+        "final_url": "https://towardsdatascience.com/feed/",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "Towards Data Science",
+        "latest_item_title": "I Spent 2026 Evaluating 39 OCR Engines on 6 Tasks",
+        "latest_item_date": "Thu, 24 Dec 2026 14:18:00 GMT",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-019",
+      "name": "少数派",
+      "url": "https://sspai.com/feed",
+      "category": "中文创作者生态",
+      "channel": "L1 RSS",
+      "purpose": "效率工具/数字生活中文角度",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=UTF-8",
+        "final_url": "https://sspai.com/feed",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "少数派",
+        "latest_item_title": "30 岁开始的养老计划，为了 80 岁还能独立拉屎",
+        "latest_item_date": "Thu, 24 Dec 2026 17:30:00 +0800",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-020",
+      "name": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "category": "中文创作者生态",
+      "channel": "L1 RSS",
+      "purpose": "中文 AI 资讯",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/rss+xml; charset=UTF-8",
+        "final_url": "https://www.qbitai.com/feed",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "量子位",
+        "latest_item_title": "芯、光、屏首次同步升级！海信E8T系列发布，“十年最强影游旗舰”登场",
+        "latest_item_date": "Thu, 24 Dec 2026 10:35:52 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-021",
+      "name": "IT之家",
+      "url": "https://www.ithome.com/rss/",
+      "category": "中文创作者生态",
+      "channel": "L1 RSS",
+      "purpose": "中文科技快讯",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "text/xml; charset=utf-8",
+        "final_url": "https://www.ithome.com/rss/",
+        "is_xml": true,
+        "item_count": 60,
+        "feed_title": "IT之家",
+        "latest_item_title": "曝黑客用智能体攻击或探测 51 个美国政府机构，还成功入侵国防供应商",
+        "latest_item_date": "Fri, 25 Dec 2026 01:00:34 GMT",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-022",
+      "name": "虎嗅",
+      "url": "https://www.huxiu.com/rss/0.xml",
+      "category": "中文创作者生态",
+      "channel": "L1 RSS",
+      "purpose": "中文商业科技角度",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml",
+        "final_url": "https://rss.huxiu.com/",
+        "is_xml": true,
+        "item_count": 38,
+        "feed_title": "虎嗅",
+        "latest_item_title": "主政西安11个月，蒿慧杰留下了什么？",
+        "latest_item_date": "Fri, 25 Dec 2026 09:00:35 +0800",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-023",
+      "name": "爱范儿",
+      "url": "https://www.ifanr.com/feed",
+      "category": "中文创作者生态",
+      "channel": "L1 RSS",
+      "purpose": "中文消费科技/产品角度",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.ifanr.com/feed",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "爱范儿",
+        "latest_item_title": "早报｜曝京东方获批量产iPad Air OLED/OpenAI揭秘Agent用中文求婚办婚礼/高盛：明年消费电子还要涨",
+        "latest_item_date": "Fri, 25 Dec 2026 00:38:11 +0000",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-024",
+      "name": "InfoQ 中文",
+      "url": "https://www.infoq.cn/feed",
+      "category": "中文创作者生态",
+      "channel": "L1 RSS",
+      "purpose": "中文开发者/AI 工程角度",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.infoq.cn/feed",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "InfoQ - 促进软件开发领域知识与创新的传播",
+        "latest_item_title": "从试点到价值兑现：2026年企业AI落地的五大关键转向",
+        "latest_item_date": "Fri, 25 Dec 2026 09:00:00 GMT",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-025",
+      "name": "Ollama Releases",
+      "url": "https://github.com/ollama/ollama/releases.atom",
+      "category": "对标/GitHub releases",
+      "channel": "L1 Atom（GitHub releases）",
+      "purpose": "本地大模型工具版本信号",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/atom+xml; charset=utf-8",
+        "final_url": "https://github.com/ollama/ollama/releases.atom",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "Release notes from ollama",
+        "latest_item_title": "v0.40.26",
+        "latest_item_date": "2026-12-25T00:38:52Z",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-026",
+      "name": "Dify Releases",
+      "url": "https://github.com/langgenius/dify/releases.atom",
+      "category": "对标/GitHub releases",
+      "channel": "L1 Atom（GitHub releases）",
+      "purpose": "AI 应用平台版本信号",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/atom+xml; charset=utf-8",
+        "final_url": "https://github.com/langgenius/dify/releases.atom",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "Release notes from dify",
+        "latest_item_title": "v1.21.0",
+        "latest_item_date": "2026-12-14T04:21:05Z",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-027",
+      "name": "n8n Releases",
+      "url": "https://github.com/n8n-io/n8n/releases.atom",
+      "category": "对标/GitHub releases",
+      "channel": "L1 Atom（GitHub releases）",
+      "purpose": "自动化/效率工具版本信号",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/atom+xml; charset=utf-8",
+        "final_url": "https://github.com/n8n-io/n8n/releases.atom",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "Release notes from n8n",
+        "latest_item_title": "v2",
+        "latest_item_date": "2026-12-24T08:21:19Z",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-028",
+      "name": "Open WebUI Releases",
+      "url": "https://github.com/open-webui/open-webui/releases.atom",
+      "category": "对标/GitHub releases",
+      "channel": "L1 Atom（GitHub releases）",
+      "purpose": "自托管 AI 界面版本信号",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/atom+xml; charset=utf-8",
+        "final_url": "https://github.com/open-webui/open-webui/releases.atom",
+        "is_xml": true,
+        "item_count": 10,
+        "feed_title": "Release notes from open-webui",
+        "latest_item_title": "v0.14.3",
+        "latest_item_date": "2026-12-18T17:17:32Z",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-029",
+      "name": "Simon Willison（导入示例·可替换）",
+      "url": "https://simonwillison.net/atom/everything/",
+      "category": "用户导入",
+      "channel": "L5 用户导入（示例 feed，导入后按 L1 抓取）",
+      "purpose": "创作者实测角度；占导入名额，sang 可替换为自有导入源",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://simonwillison.net/atom/everything/",
+        "is_xml": true,
+        "item_count": 30,
+        "feed_title": "Simon Willison's Weblog",
+        "latest_item_title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+        "latest_item_date": "2026-12-24T22:58:15+00:00",
+        "status": "passed"
+      }
+    },
+    {
+      "id": "SM-SRC-030",
+      "name": "One Useful Thing（导入示例·可替换）",
+      "url": "https://www.oneusefulthing.org/feed",
+      "category": "用户导入",
+      "channel": "L5 用户导入（示例 feed，导入后按 L1 抓取）",
+      "purpose": "AI 实操创作者角度；占导入名额，sang 可替换为自有导入源",
+      "verification": {
+        "method": "curl -L (identifiable UA, no anti-crawl bypass)",
+        "checked_at": "2026-12-25T09:04:12+08:00",
+        "http_status": 200,
+        "content_type": "application/xml; charset=utf-8",
+        "final_url": "https://www.oneusefulthing.org/feed",
+        "is_xml": true,
+        "item_count": 20,
+        "feed_title": "One Useful Thing",
+        "latest_item_title": "Machines I Built in My Sleep",
+        "latest_item_date": "Mon, 21 Dec 2026 19:38:51 GMT",
+        "status": "passed"
+      }
+    }
+  ]
+}
